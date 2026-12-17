@@ -1,0 +1,150 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--nav-offset);
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(1100px 700px at 88% -5%, rgba(51, 153, 102, 0.22) 0%, transparent 60%),
+      radial-gradient(900px 600px at -8% 22%, rgba(102, 204, 153, 0.14) 0%, transparent 58%),
+      radial-gradient(800px 560px at 95% 68%, rgba(244, 63, 126, 0.1) 0%, transparent 55%),
+      linear-gradient(180deg, #071A11 0%, #07301a 48%, #061810 100%);
+    color: var(--text-primary);
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  ::selection {
+    background-color: var(--accent-yellow);
+    color: var(--text-on-bright);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--accent-yellow);
+    outline-offset: 3px;
+  }
+}
+
+/* Custom utility classes for Memphis textures & typography */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-mono-label {
+  font-family: var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Malachite organic banded sheen for featured cards */
+.malachite-surface {
+  background:
+    radial-gradient(circle at 18% 20%, rgba(102, 204, 153, 0.18), transparent 46%),
+    radial-gradient(circle at 82% 80%, rgba(51, 153, 102, 0.22), transparent 50%),
+    linear-gradient(145deg, #0F2B1D 0%, #0A2015 55%, #07301a 100%);
+}
+
+/* Halftone dot pattern */
+.halftone-dots {
+  background-image: radial-gradient(currentColor 1.6px, transparent 1.6px);
+  background-size: 12px 12px;
+}
+
+.halftone-dots-sm {
+  background-image: radial-gradient(currentColor 1.2px, transparent 1.2px);
+  background-size: 8px 8px;
+}
+
+/* Subtle Memphis grid pattern */
+.memphis-grid {
+  background-image:
+    linear-gradient(to right, rgba(102, 204, 153, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(102, 204, 153, 0.07) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Tactile Memphis sticker button / card shadows */
+.memphis-shadow-yellow {
+  box-shadow: var(--shadow-hard-yellow);
+}
+
+.memphis-shadow-pink {
+  box-shadow: var(--shadow-hard-pink);
+}
+
+.memphis-shadow-mint {
+  box-shadow: var(--shadow-hard-mint);
+}
+
+/* Marquee animation */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 26s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee,
+.marquee-wrapper:focus-within .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-marquee {
+    animation: none;
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+/* Custom scrollbar for desktop horizontal timeline */
+.timeline-scroll::-webkit-scrollbar {
+  height: 8px;
+}
+
+.timeline-scroll::-webkit-scrollbar-track {
+  background: rgba(7, 48, 26, 0.65);
+  border-radius: 9999px;
+}
+
+.timeline-scroll::-webkit-scrollbar-thumb {
+  background: #339966;
+  border-radius: 9999px;
+}
+
+.timeline-scroll::-webkit-scrollbar-thumb:hover {
+  background: #66cc99;
+}

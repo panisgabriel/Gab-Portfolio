@@ -1,0 +1,50 @@
+:root {
+  /* Core Backgrounds — Malachite Charcoal-Green Depth */
+  --bg-base: #071A11;
+  --bg-base-deep: #05120C;
+  --bg-elevated: #0C2519;
+  --bg-card: #0F2B1D;
+  --bg-card-hover: #143726;
+
+  /* Malachite Palette */
+  --malachite-mint: #66cc99;
+  --malachite-mid: #339966;
+  --malachite-light: #d3feea;
+  --malachite-deep: #07301a;
+
+  /* Memphis Accents */
+  --accent-pink: #F43F7E;
+  --accent-yellow: #F5E942;
+  --accent-coral: #FF9F43;
+
+  /* Text Tokens (WCAG AA+ on dark surfaces) */
+  --text-primary: #F2FBF6;
+  --text-secondary: #B9DFC9;
+  --text-muted: #84B49A;
+  --text-on-bright: #071A11;
+
+  /* Borders */
+  --border-subtle: rgba(102, 204, 153, 0.22);
+  --border-strong: rgba(211, 254, 234, 0.4);
+
+  /* Typography */
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+
+  /* Radii */
+  --radius-card: 1.5rem;
+  --radius-sticker: 0.9rem;
+  --radius-pill: 9999px;
+  --radius-icon-box: 0.875rem;
+
+  /* Shadows */
+  --shadow-card: 0 18px 40px -16px rgba(2, 10, 6, 0.72);
+  --shadow-hard-mint: 6px 6px 0px #66cc99;
+  --shadow-hard-pink: 6px 6px 0px #F43F7E;
+  --shadow-hard-yellow: 6px 6px 0px #F5E942;
+  --shadow-hard-dark: 6px 6px 0px #04100A;
+
+  /* Layout */
+  --nav-offset: 6.5rem;
+}
