@@ -1,0 +1,21 @@
+{
+  "name": "Gabriel S. Panis \u2014 Portfolio",
+  "short_name": "G.PANIS",
+  "description": "Portfolio of Gabriel S. Panis, IT Student & Aspiring Web Developer at Northern Bukidnon State University.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#071A11",
+  "theme_color": "#071A11",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
