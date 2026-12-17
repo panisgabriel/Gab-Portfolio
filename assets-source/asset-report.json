@@ -1,0 +1,757 @@
+[
+  {
+    "file": "public\\brand\\logo-app-tile.png",
+    "dim": "1024x1024",
+    "bytes": 51373
+  },
+  {
+    "file": "public\\brand\\logo-app-tile.webp",
+    "dim": "1024x1024",
+    "bytes": 36704
+  },
+  {
+    "file": "public\\brand\\logo-main.png",
+    "dim": "1023x838",
+    "bytes": 58386
+  },
+  {
+    "file": "public\\brand\\logo-main.webp",
+    "dim": "1023x838",
+    "bytes": 74054
+  },
+  {
+    "file": "public\\brand\\logo-mono-deep-on-mint.png",
+    "dim": "1024x1024",
+    "bytes": 44873
+  },
+  {
+    "file": "public\\brand\\logo-mono-deep-on-mint.webp",
+    "dim": "1024x1024",
+    "bytes": 32008
+  },
+  {
+    "file": "public\\brand\\logo-mono-mint.png",
+    "dim": "1024x1024",
+    "bytes": 34663
+  },
+  {
+    "file": "public\\brand\\logo-mono-mint.svg",
+    "dim": "-",
+    "bytes": 5585
+  },
+  {
+    "file": "public\\brand\\logo-mono-mint.webp",
+    "dim": "1024x1024",
+    "bytes": 44186
+  },
+  {
+    "file": "public\\brand\\logo-wordmark.png",
+    "dim": "1023x617",
+    "bytes": 51978
+  },
+  {
+    "file": "public\\brand\\logo-wordmark.webp",
+    "dim": "1023x617",
+    "bytes": 53720
+  },
+  {
+    "file": "src\\assets\\icons\\icon-about.png",
+    "dim": "256x256",
+    "bytes": 9119
+  },
+  {
+    "file": "src\\assets\\icons\\icon-about.webp",
+    "dim": "256x256",
+    "bytes": 8982
+  },
+  {
+    "file": "src\\assets\\icons\\icon-about@2x.png",
+    "dim": "512x512",
+    "bytes": 23350
+  },
+  {
+    "file": "src\\assets\\icons\\icon-about@2x.webp",
+    "dim": "512x512",
+    "bytes": 20892
+  },
+  {
+    "file": "src\\assets\\icons\\icon-arrow-up-right.png",
+    "dim": "256x256",
+    "bytes": 7873
+  },
+  {
+    "file": "src\\assets\\icons\\icon-arrow-up-right.webp",
+    "dim": "256x256",
+    "bytes": 9168
+  },
+  {
+    "file": "src\\assets\\icons\\icon-arrow-up-right@2x.png",
+    "dim": "512x512",
+    "bytes": 19394
+  },
+  {
+    "file": "src\\assets\\icons\\icon-arrow-up-right@2x.webp",
+    "dim": "512x512",
+    "bytes": 20800
+  },
+  {
+    "file": "src\\assets\\icons\\icon-belief.png",
+    "dim": "256x256",
+    "bytes": 11649
+  },
+  {
+    "file": "src\\assets\\icons\\icon-belief.webp",
+    "dim": "256x256",
+    "bytes": 11558
+  },
+  {
+    "file": "src\\assets\\icons\\icon-belief@2x.png",
+    "dim": "512x512",
+    "bytes": 30753
+  },
+  {
+    "file": "src\\assets\\icons\\icon-belief@2x.webp",
+    "dim": "512x512",
+    "bytes": 25770
+  },
+  {
+    "file": "src\\assets\\icons\\icon-close.png",
+    "dim": "256x256",
+    "bytes": 11079
+  },
+  {
+    "file": "src\\assets\\icons\\icon-close.webp",
+    "dim": "256x256",
+    "bytes": 12664
+  },
+  {
+    "file": "src\\assets\\icons\\icon-close@2x.png",
+    "dim": "512x512",
+    "bytes": 30444
+  },
+  {
+    "file": "src\\assets\\icons\\icon-close@2x.webp",
+    "dim": "512x512",
+    "bytes": 29128
+  },
+  {
+    "file": "src\\assets\\icons\\icon-code.png",
+    "dim": "256x256",
+    "bytes": 9970
+  },
+  {
+    "file": "src\\assets\\icons\\icon-code.webp",
+    "dim": "256x256",
+    "bytes": 12052
+  },
+  {
+    "file": "src\\assets\\icons\\icon-code@2x.png",
+    "dim": "512x512",
+    "bytes": 26846
+  },
+  {
+    "file": "src\\assets\\icons\\icon-code@2x.webp",
+    "dim": "512x512",
+    "bytes": 28174
+  },
+  {
+    "file": "src\\assets\\icons\\icon-contact.png",
+    "dim": "256x256",
+    "bytes": 10812
+  },
+  {
+    "file": "src\\assets\\icons\\icon-contact.webp",
+    "dim": "256x256",
+    "bytes": 12978
+  },
+  {
+    "file": "src\\assets\\icons\\icon-contact@2x.png",
+    "dim": "512x512",
+    "bytes": 28169
+  },
+  {
+    "file": "src\\assets\\icons\\icon-contact@2x.webp",
+    "dim": "512x512",
+    "bytes": 30252
+  },
+  {
+    "file": "src\\assets\\icons\\icon-database.png",
+    "dim": "256x256",
+    "bytes": 9082
+  },
+  {
+    "file": "src\\assets\\icons\\icon-database.webp",
+    "dim": "256x256",
+    "bytes": 8492
+  },
+  {
+    "file": "src\\assets\\icons\\icon-database@2x.png",
+    "dim": "512x512",
+    "bytes": 21867
+  },
+  {
+    "file": "src\\assets\\icons\\icon-database@2x.webp",
+    "dim": "512x512",
+    "bytes": 18470
+  },
+  {
+    "file": "src\\assets\\icons\\icon-download.png",
+    "dim": "256x256",
+    "bytes": 4024
+  },
+  {
+    "file": "src\\assets\\icons\\icon-download.webp",
+    "dim": "256x256",
+    "bytes": 6150
+  },
+  {
+    "file": "src\\assets\\icons\\icon-download@2x.png",
+    "dim": "512x512",
+    "bytes": 9119
+  },
+  {
+    "file": "src\\assets\\icons\\icon-download@2x.webp",
+    "dim": "512x512",
+    "bytes": 14168
+  },
+  {
+    "file": "src\\assets\\icons\\icon-education.png",
+    "dim": "256x256",
+    "bytes": 7333
+  },
+  {
+    "file": "src\\assets\\icons\\icon-education.webp",
+    "dim": "256x256",
+    "bytes": 13498
+  },
+  {
+    "file": "src\\assets\\icons\\icon-education@2x.png",
+    "dim": "512x512",
+    "bytes": 19055
+  },
+  {
+    "file": "src\\assets\\icons\\icon-education@2x.webp",
+    "dim": "512x512",
+    "bytes": 34080
+  },
+  {
+    "file": "src\\assets\\icons\\icon-email.png",
+    "dim": "256x256",
+    "bytes": 6184
+  },
+  {
+    "file": "src\\assets\\icons\\icon-email.webp",
+    "dim": "256x256",
+    "bytes": 10116
+  },
+  {
+    "file": "src\\assets\\icons\\icon-email@2x.png",
+    "dim": "512x512",
+    "bytes": 15228
+  },
+  {
+    "file": "src\\assets\\icons\\icon-email@2x.webp",
+    "dim": "512x512",
+    "bytes": 24442
+  },
+  {
+    "file": "src\\assets\\icons\\icon-external.png",
+    "dim": "256x256",
+    "bytes": 4873
+  },
+  {
+    "file": "src\\assets\\icons\\icon-external.webp",
+    "dim": "256x256",
+    "bytes": 7784
+  },
+  {
+    "file": "src\\assets\\icons\\icon-external@2x.png",
+    "dim": "512x512",
+    "bytes": 11882
+  },
+  {
+    "file": "src\\assets\\icons\\icon-external@2x.webp",
+    "dim": "512x512",
+    "bytes": 18290
+  },
+  {
+    "file": "src\\assets\\icons\\icon-facebook.png",
+    "dim": "256x256",
+    "bytes": 4701
+  },
+  {
+    "file": "src\\assets\\icons\\icon-facebook.webp",
+    "dim": "256x256",
+    "bytes": 7234
+  },
+  {
+    "file": "src\\assets\\icons\\icon-facebook@2x.png",
+    "dim": "512x512",
+    "bytes": 11380
+  },
+  {
+    "file": "src\\assets\\icons\\icon-facebook@2x.webp",
+    "dim": "512x512",
+    "bytes": 17288
+  },
+  {
+    "file": "src\\assets\\icons\\icon-focus.png",
+    "dim": "256x256",
+    "bytes": 7536
+  },
+  {
+    "file": "src\\assets\\icons\\icon-focus.webp",
+    "dim": "256x256",
+    "bytes": 9156
+  },
+  {
+    "file": "src\\assets\\icons\\icon-focus@2x.png",
+    "dim": "512x512",
+    "bytes": 17451
+  },
+  {
+    "file": "src\\assets\\icons\\icon-focus@2x.webp",
+    "dim": "512x512",
+    "bytes": 19994
+  },
+  {
+    "file": "src\\assets\\icons\\icon-github.png",
+    "dim": "256x256",
+    "bytes": 6127
+  },
+  {
+    "file": "src\\assets\\icons\\icon-github.webp",
+    "dim": "256x256",
+    "bytes": 10946
+  },
+  {
+    "file": "src\\assets\\icons\\icon-github@2x.png",
+    "dim": "512x512",
+    "bytes": 15993
+  },
+  {
+    "file": "src\\assets\\icons\\icon-github@2x.webp",
+    "dim": "512x512",
+    "bytes": 26666
+  },
+  {
+    "file": "src\\assets\\icons\\icon-goal.png",
+    "dim": "256x256",
+    "bytes": 12294
+  },
+  {
+    "file": "src\\assets\\icons\\icon-goal.webp",
+    "dim": "256x256",
+    "bytes": 20116
+  },
+  {
+    "file": "src\\assets\\icons\\icon-goal@2x.png",
+    "dim": "512x512",
+    "bytes": 32862
+  },
+  {
+    "file": "src\\assets\\icons\\icon-goal@2x.webp",
+    "dim": "512x512",
+    "bytes": 48790
+  },
+  {
+    "file": "src\\assets\\icons\\icon-home.png",
+    "dim": "256x256",
+    "bytes": 7123
+  },
+  {
+    "file": "src\\assets\\icons\\icon-home.webp",
+    "dim": "256x256",
+    "bytes": 12710
+  },
+  {
+    "file": "src\\assets\\icons\\icon-home@2x.png",
+    "dim": "512x512",
+    "bytes": 17871
+  },
+  {
+    "file": "src\\assets\\icons\\icon-home@2x.webp",
+    "dim": "512x512",
+    "bytes": 30882
+  },
+  {
+    "file": "src\\assets\\icons\\icon-idea.png",
+    "dim": "256x256",
+    "bytes": 6399
+  },
+  {
+    "file": "src\\assets\\icons\\icon-idea.webp",
+    "dim": "256x256",
+    "bytes": 10668
+  },
+  {
+    "file": "src\\assets\\icons\\icon-idea@2x.png",
+    "dim": "512x512",
+    "bytes": 16069
+  },
+  {
+    "file": "src\\assets\\icons\\icon-idea@2x.webp",
+    "dim": "512x512",
+    "bytes": 25278
+  },
+  {
+    "file": "src\\assets\\icons\\icon-institution.png",
+    "dim": "256x256",
+    "bytes": 7788
+  },
+  {
+    "file": "src\\assets\\icons\\icon-institution.webp",
+    "dim": "256x256",
+    "bytes": 8694
+  },
+  {
+    "file": "src\\assets\\icons\\icon-institution@2x.png",
+    "dim": "512x512",
+    "bytes": 19181
+  },
+  {
+    "file": "src\\assets\\icons\\icon-institution@2x.webp",
+    "dim": "512x512",
+    "bytes": 19096
+  },
+  {
+    "file": "src\\assets\\icons\\icon-linkedin.png",
+    "dim": "256x256",
+    "bytes": 7443
+  },
+  {
+    "file": "src\\assets\\icons\\icon-linkedin.webp",
+    "dim": "256x256",
+    "bytes": 6436
+  },
+  {
+    "file": "src\\assets\\icons\\icon-linkedin@2x.png",
+    "dim": "512x512",
+    "bytes": 16811
+  },
+  {
+    "file": "src\\assets\\icons\\icon-linkedin@2x.webp",
+    "dim": "512x512",
+    "bytes": 14016
+  },
+  {
+    "file": "src\\assets\\icons\\icon-location.png",
+    "dim": "256x256",
+    "bytes": 6887
+  },
+  {
+    "file": "src\\assets\\icons\\icon-location.webp",
+    "dim": "256x256",
+    "bytes": 10352
+  },
+  {
+    "file": "src\\assets\\icons\\icon-location@2x.png",
+    "dim": "512x512",
+    "bytes": 17267
+  },
+  {
+    "file": "src\\assets\\icons\\icon-location@2x.webp",
+    "dim": "512x512",
+    "bytes": 24630
+  },
+  {
+    "file": "src\\assets\\icons\\icon-menu.png",
+    "dim": "256x256",
+    "bytes": 3243
+  },
+  {
+    "file": "src\\assets\\icons\\icon-menu.webp",
+    "dim": "256x256",
+    "bytes": 4884
+  },
+  {
+    "file": "src\\assets\\icons\\icon-menu@2x.png",
+    "dim": "512x512",
+    "bytes": 7537
+  },
+  {
+    "file": "src\\assets\\icons\\icon-menu@2x.webp",
+    "dim": "512x512",
+    "bytes": 11162
+  },
+  {
+    "file": "src\\assets\\icons\\icon-network.png",
+    "dim": "256x256",
+    "bytes": 7319
+  },
+  {
+    "file": "src\\assets\\icons\\icon-network.webp",
+    "dim": "256x256",
+    "bytes": 10632
+  },
+  {
+    "file": "src\\assets\\icons\\icon-network@2x.png",
+    "dim": "512x512",
+    "bytes": 18777
+  },
+  {
+    "file": "src\\assets\\icons\\icon-network@2x.webp",
+    "dim": "512x512",
+    "bytes": 26016
+  },
+  {
+    "file": "src\\assets\\icons\\icon-phone.png",
+    "dim": "256x256",
+    "bytes": 6495
+  },
+  {
+    "file": "src\\assets\\icons\\icon-phone.webp",
+    "dim": "256x256",
+    "bytes": 11060
+  },
+  {
+    "file": "src\\assets\\icons\\icon-phone@2x.png",
+    "dim": "512x512",
+    "bytes": 17664
+  },
+  {
+    "file": "src\\assets\\icons\\icon-phone@2x.webp",
+    "dim": "512x512",
+    "bytes": 27228
+  },
+  {
+    "file": "src\\assets\\icons\\icon-projects.png",
+    "dim": "256x256",
+    "bytes": 7628
+  },
+  {
+    "file": "src\\assets\\icons\\icon-projects.webp",
+    "dim": "256x256",
+    "bytes": 6590
+  },
+  {
+    "file": "src\\assets\\icons\\icon-projects@2x.png",
+    "dim": "512x512",
+    "bytes": 17603
+  },
+  {
+    "file": "src\\assets\\icons\\icon-projects@2x.webp",
+    "dim": "512x512",
+    "bytes": 14230
+  },
+  {
+    "file": "src\\assets\\icons\\icon-rocket.png",
+    "dim": "256x256",
+    "bytes": 8573
+  },
+  {
+    "file": "src\\assets\\icons\\icon-rocket.webp",
+    "dim": "256x256",
+    "bytes": 12028
+  },
+  {
+    "file": "src\\assets\\icons\\icon-rocket@2x.png",
+    "dim": "512x512",
+    "bytes": 21786
+  },
+  {
+    "file": "src\\assets\\icons\\icon-rocket@2x.webp",
+    "dim": "512x512",
+    "bytes": 29314
+  },
+  {
+    "file": "src\\assets\\icons\\icon-server.png",
+    "dim": "256x256",
+    "bytes": 8196
+  },
+  {
+    "file": "src\\assets\\icons\\icon-server.webp",
+    "dim": "256x256",
+    "bytes": 8388
+  },
+  {
+    "file": "src\\assets\\icons\\icon-server@2x.png",
+    "dim": "512x512",
+    "bytes": 19664
+  },
+  {
+    "file": "src\\assets\\icons\\icon-server@2x.webp",
+    "dim": "512x512",
+    "bytes": 18030
+  },
+  {
+    "file": "src\\assets\\icons\\icon-skills.png",
+    "dim": "256x256",
+    "bytes": 7821
+  },
+  {
+    "file": "src\\assets\\icons\\icon-skills.webp",
+    "dim": "256x256",
+    "bytes": 12832
+  },
+  {
+    "file": "src\\assets\\icons\\icon-skills@2x.png",
+    "dim": "512x512",
+    "bytes": 20699
+  },
+  {
+    "file": "src\\assets\\icons\\icon-skills@2x.webp",
+    "dim": "512x512",
+    "bytes": 31578
+  },
+  {
+    "file": "src\\assets\\icons\\icon-sparkle.png",
+    "dim": "256x256",
+    "bytes": 9999
+  },
+  {
+    "file": "src\\assets\\icons\\icon-sparkle.webp",
+    "dim": "256x256",
+    "bytes": 12486
+  },
+  {
+    "file": "src\\assets\\icons\\icon-sparkle@2x.png",
+    "dim": "512x512",
+    "bytes": 27280
+  },
+  {
+    "file": "src\\assets\\icons\\icon-sparkle@2x.webp",
+    "dim": "512x512",
+    "bytes": 29094
+  },
+  {
+    "file": "src\\assets\\icons\\icon-support.png",
+    "dim": "256x256",
+    "bytes": 9354
+  },
+  {
+    "file": "src\\assets\\icons\\icon-support.webp",
+    "dim": "256x256",
+    "bytes": 11200
+  },
+  {
+    "file": "src\\assets\\icons\\icon-support@2x.png",
+    "dim": "512x512",
+    "bytes": 24310
+  },
+  {
+    "file": "src\\assets\\icons\\icon-support@2x.webp",
+    "dim": "512x512",
+    "bytes": 26550
+  },
+  {
+    "file": "src\\assets\\icons\\icon-webapp.png",
+    "dim": "256x256",
+    "bytes": 6265
+  },
+  {
+    "file": "src\\assets\\icons\\icon-webapp.webp",
+    "dim": "256x256",
+    "bytes": 5960
+  },
+  {
+    "file": "src\\assets\\icons\\icon-webapp@2x.png",
+    "dim": "512x512",
+    "bytes": 14503
+  },
+  {
+    "file": "src\\assets\\icons\\icon-webapp@2x.webp",
+    "dim": "512x512",
+    "bytes": 13024
+  },
+  {
+    "file": "src\\assets\\icons\\index.ts",
+    "dim": "-",
+    "bytes": 9167
+  },
+  {
+    "file": "src\\assets\\decorations\\deco-blob-halftone.png",
+    "dim": "768x706",
+    "bytes": 65159
+  },
+  {
+    "file": "src\\assets\\decorations\\deco-blob-halftone.webp",
+    "dim": "768x706",
+    "bytes": 51498
+  },
+  {
+    "file": "src\\assets\\decorations\\deco-cube.png",
+    "dim": "732x768",
+    "bytes": 36046
+  },
+  {
+    "file": "src\\assets\\decorations\\deco-cube.webp",
+    "dim": "732x768",
+    "bytes": 31500
+  },
+  {
+    "file": "src\\assets\\decorations\\deco-ring.png",
+    "dim": "768x710",
+    "bytes": 45586
+  },
+  {
+    "file": "src\\assets\\decorations\\deco-ring.webp",
+    "dim": "768x710",
+    "bytes": 45072
+  },
+  {
+    "file": "src\\assets\\decorations\\deco-squiggle.png",
+    "dim": "768x612",
+    "bytes": 40010
+  },
+  {
+    "file": "src\\assets\\decorations\\deco-squiggle.webp",
+    "dim": "768x612",
+    "bytes": 35644
+  },
+  {
+    "file": "src\\assets\\decorations\\deco-triangle-halftone.png",
+    "dim": "768x695",
+    "bytes": 48571
+  },
+  {
+    "file": "src\\assets\\decorations\\deco-triangle-halftone.webp",
+    "dim": "768x695",
+    "bytes": 38422
+  },
+  {
+    "file": "src\\assets\\decorations\\deco-zigzag-plus.png",
+    "dim": "768x652",
+    "bytes": 46878
+  },
+  {
+    "file": "src\\assets\\decorations\\deco-zigzag-plus.webp",
+    "dim": "768x652",
+    "bytes": 41070
+  },
+  {
+    "file": "public\\favicon.ico",
+    "dim": "16/32/48",
+    "bytes": 9217
+  },
+  {
+    "file": "public\\favicon-32.png",
+    "dim": "32x32",
+    "bytes": 2898
+  },
+  {
+    "file": "public\\apple-touch-icon.png",
+    "dim": "180x180",
+    "bytes": 7706
+  },
+  {
+    "file": "public\\icon-192.png",
+    "dim": "192x192",
+    "bytes": 8275
+  },
+  {
+    "file": "public\\icon-512.png",
+    "dim": "512x512",
+    "bytes": 29153
+  },
+  {
+    "file": "public\\site.webmanifest",
+    "dim": "-",
+    "bytes": 539
+  },
+  {
+    "file": "public\\og-image.png",
+    "dim": "1200x630",
+    "bytes": 135595
+  }
+]
