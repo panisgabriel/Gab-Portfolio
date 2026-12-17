@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { AccentTone, portfolioContent } from '../data/content';
+import { Icon } from '../components/Icon';
 
 const GROUP_ACCENTS: Record<
   AccentTone,
@@ -61,7 +62,7 @@ export function SkillsSection() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="mb-12 max-w-2xl">
           <span className="font-mono-label inline-flex items-center gap-2 rounded-full border border-[#F43F7E]/50 bg-[#071A11] px-3.5 py-1 text-xs font-bold text-[#F43F7E]">
-            <span className="h-2 w-2 rounded-full bg-[#F5E942]" />
+            <Icon name="skills" size={16} />
             03 // SKILLS STICKER BOARD
           </span>
           <h2
@@ -104,12 +105,17 @@ export function SkillsSection() {
 
                 {/* Category sticker header */}
                 <div className="relative z-10 mb-5 flex items-center justify-between gap-3">
-                  <h3
-                    className={`inline-block rounded-xl border-2 border-[#071A11] px-4 py-1.5 font-display text-base font-extrabold shadow-[3px_3px_0px_#04100A] sm:text-lg ${theme.headerBg} ${theme.headerText}`}
-                  >
-                    {group.category}
-                  </h3>
-                  <span className="font-mono text-xs text-[#84B49A]">
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-[#071A11] bg-[#071A11] shadow-[3px_3px_0px_#04100A]">
+                      <Icon name={group.icon} size={24} />
+                    </span>
+                    <h3
+                      className={`inline-block rounded-xl border-2 border-[#071A11] px-4 py-1.5 font-display text-base font-extrabold shadow-[3px_3px_0px_#04100A] sm:text-lg ${theme.headerBg} ${theme.headerText}`}
+                    >
+                      {group.category}
+                    </h3>
+                  </div>
+                  <span className="hidden shrink-0 whitespace-nowrap font-mono text-xs text-[#84B49A] sm:inline">
                     {group.items.length} stickers
                   </span>
                 </div>

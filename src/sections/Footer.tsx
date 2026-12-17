@@ -1,5 +1,7 @@
 import { ArrowUp } from 'lucide-react';
 import { portfolioContent } from '../data/content';
+import { Logo } from '../components/Logo';
+import { Icon } from '../components/Icon';
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -23,15 +25,20 @@ export function Footer() {
         })}
       </div>
 
-      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 py-8 sm:flex-row sm:items-center sm:px-6">
-        <div>
-          <p className="font-display text-base font-extrabold text-[#F2FBF6]">
-            {portfolioContent.profile.fullName}
-          </p>
-          <p className="mt-0.5 text-xs text-[#84B49A]">
-            © {year} • {portfolioContent.profile.institution}. Built with React &amp;
-            Memphis energy.
-          </p>
+      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 py-8 sm:flex-row sm:items-center sm:px-6">
+        <div className="flex items-center gap-4">
+          <Logo variant="mono" monoTone="mint" height={34} alt="GP monogram" />
+          <div>
+            <div className="flex items-center gap-2">
+              <Logo variant="wordmark" height={22} alt={portfolioContent.profile.fullName} />
+            </div>
+            <p className="mt-1 flex items-center gap-1.5 text-xs text-[#84B49A]">
+              <Icon name="location" size={14} />
+              <span>
+                © {year} • {portfolioContent.profile.institution}
+              </span>
+            </p>
+          </div>
         </div>
 
         <a

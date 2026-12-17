@@ -1,51 +1,35 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { Cpu, GraduationCap, MapPin, Sparkles, Target } from 'lucide-react';
-import { AccentTone, InfoCardItem, portfolioContent } from '../data/content';
+import { AccentTone, portfolioContent } from '../data/content';
 import { ProfilePhoto } from '../components/ProfilePhoto';
 import { WaveDivider } from '../components/MemphisShapes';
+import { Icon } from '../components/Icon';
+import { Decoration } from '../components/Decoration';
 
 const ACCENT_STYLES: Record<
   AccentTone,
-  { iconBg: string; iconText: string; hoverBorder: string; labelText: string }
+  { iconBg: string; hoverBorder: string; labelText: string }
 > = {
   mint: {
-    iconBg: 'bg-[#66cc99]',
-    iconText: 'text-[#071A11]',
+    iconBg: 'bg-[#07301a] border-[#66cc99]/60',
     hoverBorder: 'hover:border-[#66cc99] focus-within:border-[#66cc99]',
     labelText: 'text-[#66cc99]',
   },
   pink: {
-    iconBg: 'bg-[#F43F7E]',
-    iconText: 'text-[#F2FBF6]',
+    iconBg: 'bg-[#2a0e1b] border-[#F43F7E]/60',
     hoverBorder: 'hover:border-[#F43F7E] focus-within:border-[#F43F7E]',
     labelText: 'text-[#F43F7E]',
   },
   coral: {
-    iconBg: 'bg-[#FF9F43]',
-    iconText: 'text-[#071A11]',
+    iconBg: 'bg-[#291a0d] border-[#FF9F43]/60',
     hoverBorder: 'hover:border-[#FF9F43] focus-within:border-[#FF9F43]',
     labelText: 'text-[#FF9F43]',
   },
   yellow: {
-    iconBg: 'bg-[#F5E942]',
-    iconText: 'text-[#071A11]',
+    iconBg: 'bg-[#262309] border-[#F5E942]/60',
     hoverBorder: 'hover:border-[#F5E942] focus-within:border-[#F5E942]',
     labelText: 'text-[#F5E942]',
   },
 };
-
-function CardIcon({ icon }: { icon: InfoCardItem['icon'] }) {
-  switch (icon) {
-    case 'graduation':
-      return <GraduationCap className="h-5 w-5" aria-hidden="true" />;
-    case 'target':
-      return <Target className="h-5 w-5" aria-hidden="true" />;
-    case 'cpu':
-      return <Cpu className="h-5 w-5" aria-hidden="true" />;
-    case 'sparkles':
-      return <Sparkles className="h-5 w-5" aria-hidden="true" />;
-  }
-}
 
 export function AboutSection() {
   const prefersReduced = useReducedMotion();
@@ -59,11 +43,20 @@ export function AboutSection() {
     >
       <WaveDivider fill="rgba(7, 48, 26, 0.55)" accentStroke="#66cc99" className="-mt-12 mb-10" />
 
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      {/* Subtle floating halftone blob decoration on wide screens */}
+      <Decoration
+        name="blob-halftone"
+        size={96}
+        rotation={-12}
+        hideOnMobile
+        className="absolute right-8 top-12 opacity-60"
+      />
+
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
         {/* Section Heading */}
         <div className="mb-12 flex flex-col gap-3">
           <span className="font-mono-label inline-flex w-fit items-center gap-2 rounded-full border border-[#66cc99]/40 bg-[#071A11] px-3.5 py-1 text-xs font-bold text-[#66cc99]">
-            <span className="h-2 w-2 rounded-full bg-[#F43F7E]" />
+            <Icon name="about" size={16} />
             01 // ABOUT ME
           </span>
           <h2
@@ -120,7 +113,7 @@ export function AboutSection() {
                     {profile.role}
                   </p>
                   <div className="flex items-center gap-1.5 pt-1 text-xs text-[#B9DFC9]">
-                    <MapPin className="h-3.5 w-3.5 shrink-0 text-[#F5E942]" aria-hidden="true" />
+                    <Icon name="location" size={16} />
                     <span>{profile.location}</span>
                   </div>
                 </div>
@@ -170,9 +163,9 @@ export function AboutSection() {
                 >
                   <div className="flex items-start gap-4">
                     <div
-                      className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border-2 border-[#071A11] shadow-[3px_3px_0px_#04100A] transition-transform duration-200 group-hover:scale-105 ${style.iconBg} ${style.iconText}`}
+                      className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border-2 shadow-[3px_3px_0px_#04100A] transition-transform duration-200 group-hover:scale-105 ${style.iconBg}`}
                     >
-                      <CardIcon icon={card.icon} />
+                      <Icon name={card.icon} size={28} />
                     </div>
                     <div className="min-w-0 flex-1">
                       <p

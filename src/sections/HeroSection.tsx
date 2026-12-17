@@ -1,12 +1,10 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowDownRight, Mail, Sparkles } from 'lucide-react';
+import { ArrowDownRight } from 'lucide-react';
 import { portfolioContent } from '../data/content';
 import { ProfilePhoto } from '../components/ProfilePhoto';
-import {
-  MemphisCube,
-  MemphisRing,
-  MemphisSquiggle,
-} from '../components/MemphisShapes';
+import { Icon } from '../components/Icon';
+import { Decoration } from '../components/Decoration';
+import { Logo } from '../components/Logo';
 
 export function HeroSection() {
   const prefersReduced = useReducedMotion();
@@ -55,7 +53,7 @@ export function HeroSection() {
           {/* Status sticker badge */}
           <motion.div variants={itemVariants} className="mb-5 inline-flex">
             <span className="inline-flex items-center gap-2 rounded-full border-2 border-[#66cc99]/50 bg-[#0F2B1D] px-4 py-1.5 text-xs font-medium text-[#d3feea] shadow-[4px_4px_0px_#339966]">
-              <Sparkles className="h-3.5 w-3.5 text-[#F5E942]" aria-hidden="true" />
+              <Icon name="sparkle" size={18} lazy={false} />
               <span className="font-mono-label text-[11px] tracking-widest">
                 {profile.statusBadge}
               </span>
@@ -83,15 +81,21 @@ export function HeroSection() {
             </span>
           </motion.h1>
 
-          {/* Squiggle underline accent */}
+          {/* Squiggle sprite accent */}
           <motion.div variants={itemVariants} className="mt-4">
-            <MemphisSquiggle className="h-5 w-28 sm:h-6 sm:w-36" color="#F5E942" />
+            <Decoration
+              name="squiggle"
+              size={92}
+              rotation={-4}
+              float={false}
+              className="opacity-95"
+            />
           </motion.div>
 
-          {/* Lighter italic subline inspired by Memphis reference */}
+          {/* Lighter italic subline */}
           <motion.p
             variants={itemVariants}
-            className="mt-4 max-w-xl font-body text-xl font-normal italic leading-snug text-[#F43F7E] sm:text-2xl md:text-[1.65rem]"
+            className="mt-3 max-w-xl font-body text-xl font-normal italic leading-snug text-[#F43F7E] sm:text-2xl md:text-[1.65rem]"
           >
             {profile.heroSubline}
             <span className="not-italic text-[#d3feea]"> — {profile.institution}</span>
@@ -112,15 +116,15 @@ export function HeroSection() {
 
             <a
               href="#contact"
-              className="inline-flex min-h-[48px] items-center gap-2 rounded-full border-2 border-[#66cc99]/70 bg-[#0F2B1D] px-7 py-3 font-display text-sm font-bold uppercase tracking-wide text-[#d3feea] shadow-[5px_5px_0px_#04100A] transition-colors duration-150 hover:border-[#F5E942] hover:text-[#F5E942] sm:text-base"
+              className="inline-flex min-h-[48px] items-center gap-2.5 rounded-full border-2 border-[#66cc99]/70 bg-[#0F2B1D] px-7 py-3 font-display text-sm font-bold uppercase tracking-wide text-[#d3feea] shadow-[5px_5px_0px_#04100A] transition-colors duration-150 hover:border-[#F5E942] hover:text-[#F5E942] sm:text-base"
             >
-              <Mail className="h-4 w-4 text-[#66cc99]" aria-hidden="true" />
+              <Icon name="contact" size={20} lazy={false} />
               <span>Contact me</span>
             </a>
           </motion.div>
         </motion.div>
 
-        {/* Right Profile Blob & Floating Memphis Geometry Column */}
+        {/* Right Profile Blob & Floating Memphis Sprite Decorations */}
         <motion.div
           initial={prefersReduced ? { opacity: 1 } : { opacity: 0, scale: 0.94 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -147,23 +151,42 @@ export function HeroSection() {
             className="relative z-10 aspect-[4/4.4] w-full"
           />
 
-          {/* Floating 3D-style Memphis Ring (scaled down / tucked on small screens) */}
-          <MemphisRing
-            className="pointer-events-none absolute -left-5 top-6 z-20 h-12 w-12 sm:-left-8 sm:h-16 sm:w-16"
-            color="#F43F7E"
+          {/* Floating Memphis Ring (scales down on small screens) */}
+          <Decoration
+            name="ring"
+            size={68}
+            rotation={-10}
+            className="absolute -left-3 top-4 z-20 w-12 sm:-left-8 sm:w-[68px]"
           />
 
-          {/* Floating 3D-style Isometric Cube */}
-          <MemphisCube className="pointer-events-none absolute -right-4 bottom-10 z-20 h-12 w-12 sm:-right-8 sm:h-16 sm:w-16" />
+          {/* Floating Isometric Cube */}
+          <Decoration
+            name="cube"
+            size={68}
+            rotation={8}
+            className="absolute -right-2 bottom-10 z-20 w-12 sm:-right-8 sm:w-[68px]"
+          />
 
-          {/* Tilted sticker chip */}
-          <div className="absolute -bottom-3 left-2 z-20 -rotate-3 rounded-xl border-2 border-[#071A11] bg-[#d3feea] px-3.5 py-2 shadow-[4px_4px_0px_#66cc99] sm:left-0">
-            <p className="font-mono-label text-[10px] font-bold text-[#07301a]">
-              {profile.badgeCode}
-            </p>
-            <p className="font-display text-xs font-extrabold text-[#071A11] sm:text-sm">
-              Aspiring Web Dev
-            </p>
+          {/* Floating Zigzag + Plus (desktop/tablet only so mobile stays clean) */}
+          <Decoration
+            name="zigzag-plus"
+            size={64}
+            rotation={12}
+            hideOnMobile
+            className="absolute -right-6 top-8 z-20"
+          />
+
+          {/* Tilted sticker chip with GP logo */}
+          <div className="absolute -bottom-3 left-2 z-20 flex -rotate-3 items-center gap-2.5 rounded-xl border-2 border-[#071A11] bg-[#d3feea] px-3.5 py-2 shadow-[4px_4px_0px_#66cc99] sm:left-0">
+            <Logo variant="tile" height={30} alt="" />
+            <div>
+              <p className="font-mono-label text-[10px] font-bold text-[#07301a]">
+                {profile.badgeCode}
+              </p>
+              <p className="font-display text-xs font-extrabold text-[#071A11] sm:text-sm">
+                Aspiring Web Dev
+              </p>
+            </div>
           </div>
         </motion.div>
       </div>

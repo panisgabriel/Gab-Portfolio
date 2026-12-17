@@ -1,43 +1,43 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
+import type { IconName } from '../assets/icons';
+import { Icon } from './Icon';
+import { Logo } from './Logo';
+import { Decoration } from './Decoration';
 import { portfolioContent } from '../data/content';
 
 export interface NavItem {
   id: string;
   label: string;
+  icon: IconName;
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { id: 'about', label: 'About' },
-  { id: 'education', label: 'Education' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'contact', label: 'Contact' },
+  { id: 'about', label: 'About', icon: 'about' },
+  { id: 'education', label: 'Education', icon: 'education' },
+  { id: 'skills', label: 'Skills', icon: 'skills' },
+  { id: 'projects', label: 'Projects', icon: 'projects' },
+  { id: 'contact', label: 'Contact', icon: 'contact' },
 ];
 
-/**
- * Custom blocky Memphis-style wordmark lockup built from Syne + shape accents.
- */
 function BrandLogo() {
   return (
     <a
       href="#top"
-      className="group inline-flex min-h-[44px] items-center gap-2 rounded-full px-2 focus-visible:outline-none"
+      className="group inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full px-1.5 focus-visible:outline-none"
       aria-label={`${portfolioContent.profile.fullName} — Back to top`}
     >
-      <span
-        aria-hidden="true"
-        className="relative flex h-8 w-8 items-center justify-center rounded-xl border-2 border-[#071A11] bg-[#66cc99] shadow-[3px_3px_0px_#F43F7E] transition-transform duration-200 group-hover:-rotate-6"
-      >
-        <span className="h-3 w-3 rounded-full bg-[#F5E942] ring-2 ring-[#071A11]" />
-      </span>
-      <span className="font-display text-base font-extrabold tracking-tight text-[#F2FBF6] sm:text-lg">
-        {portfolioContent.profile.brandMark}
-      </span>
-      <span
-        aria-hidden="true"
-        className="hidden h-2 w-2 rotate-45 bg-[#F5E942] sm:inline-block"
+      <Logo
+        variant="main"
+        height={32}
+        alt=""
+        className="transition-transform duration-200 group-hover:-rotate-3"
+      />
+      <Logo
+        variant="wordmark"
+        height={24}
+        alt={portfolioContent.profile.brandMark}
+        className="hidden sm:inline-flex"
       />
     </a>
   );
@@ -103,7 +103,7 @@ export function Navbar() {
                 <li key={item.id}>
                   <a
                     href={`#${item.id}`}
-                    className={`relative inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full px-3 text-xs font-semibold transition-colors lg:px-4 lg:text-sm ${
+                    className={`relative inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 text-xs font-semibold transition-colors lg:px-3.5 lg:text-sm ${
                       isActive
                         ? 'text-[#071A11]'
                         : 'text-[#d3feea] hover:text-[#F5E942]'
@@ -116,7 +116,8 @@ export function Navbar() {
                         className="absolute inset-0 -z-10 rounded-full bg-[#66cc99] shadow-[2px_2px_0px_#F43F7E]"
                       />
                     )}
-                    {item.label}
+                    <Icon name={item.icon} size={18} lazy={false} />
+                    <span>{item.label}</span>
                   </a>
                 </li>
               );
@@ -126,9 +127,10 @@ export function Navbar() {
           {/* Desktop quick CTA */}
           <a
             href="#contact"
-            className="hidden min-h-[44px] shrink-0 whitespace-nowrap items-center rounded-full border-2 border-[#071A11] bg-[#F5E942] px-4 text-xs font-bold uppercase tracking-wider text-[#071A11] shadow-[3px_3px_0px_#F43F7E] transition-transform hover:-translate-y-0.5 active:translate-y-0 md:inline-flex"
+            className="hidden min-h-[44px] shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border-2 border-[#071A11] bg-[#F5E942] px-4 text-xs font-bold uppercase tracking-wider text-[#071A11] shadow-[3px_3px_0px_#F43F7E] transition-transform hover:-translate-y-0.5 active:translate-y-0 md:inline-flex"
           >
-            Say Hi
+            <Icon name="sparkle" size={16} lazy={false} />
+            <span>Say Hi</span>
           </a>
 
           {/* Mobile menu trigger (>=44px touch target) */}
@@ -138,9 +140,9 @@ export function Navbar() {
             aria-expanded={menuOpen}
             aria-controls="mobile-nav-overlay"
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border-2 border-[#66cc99]/50 bg-[#0F2B1D] text-[#d3feea] transition-colors hover:border-[#F5E942] hover:text-[#F5E942] md:hidden"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border-2 border-[#66cc99]/50 bg-[#0F2B1D] text-[#d3feea] transition-colors hover:border-[#F5E942] md:hidden"
           >
-            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            <Icon name={menuOpen ? 'close' : 'menu'} size={22} lazy={false} />
           </button>
         </nav>
       </header>
@@ -159,21 +161,40 @@ export function Navbar() {
             transition={{ duration: 0.22 }}
             className="fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-[#071A11] px-6 pb-10 pt-24 md:hidden"
           >
-            {/* Decorative halftone + geometric corners */}
+            {/* Decorative halftone + Memphis sprite shapes */}
             <div
               aria-hidden="true"
               className="halftone-dots pointer-events-none absolute right-0 top-20 h-44 w-44 text-[#66cc99]/15"
             />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute bottom-10 right-6 h-20 w-20 rounded-full border-[10px] border-[#F43F7E]/40"
+            <Decoration
+              name="ring"
+              size={64}
+              rotation={-12}
+              float={false}
+              className="absolute bottom-8 right-6 opacity-80"
             />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute bottom-28 left-6 h-8 w-8 rotate-12 rounded-md bg-[#F5E942]/45"
+            <Decoration
+              name="squiggle"
+              size={72}
+              rotation={10}
+              float={false}
+              className="absolute bottom-24 left-6 opacity-75"
             />
 
             <ul className="relative z-10 flex flex-col gap-3">
+              <li>
+                <a
+                  href="#top"
+                  onClick={() => setMenuOpen(false)}
+                  className="flex min-h-[56px] items-center justify-between rounded-2xl border-2 border-[#66cc99]/20 bg-[#0E261B] px-5 py-3 font-display text-2xl font-extrabold text-[#F2FBF6] hover:text-[#66cc99]"
+                >
+                  <span className="flex items-center gap-3">
+                    <Icon name="home" size={28} lazy={false} />
+                    <span>Home</span>
+                  </span>
+                  <span className="font-mono-label text-xs text-[#66cc99]">00</span>
+                </a>
+              </li>
               {NAV_ITEMS.map((item, idx) => {
                 const accents = [
                   'hover:text-[#66cc99]',
@@ -189,7 +210,10 @@ export function Navbar() {
                       onClick={() => setMenuOpen(false)}
                       className={`group flex min-h-[56px] items-center justify-between rounded-2xl border-2 border-[#66cc99]/20 bg-[#0E261B] px-5 py-3 font-display text-2xl font-extrabold text-[#F2FBF6] transition-colors ${accents[idx % accents.length]}`}
                     >
-                      <span>{item.label}</span>
+                      <span className="flex items-center gap-3">
+                        <Icon name={item.icon} size={28} lazy={false} />
+                        <span>{item.label}</span>
+                      </span>
                       <span className="font-mono-label text-xs text-[#66cc99]">
                         0{idx + 1}
                       </span>
@@ -199,13 +223,16 @@ export function Navbar() {
               })}
             </ul>
 
-            <div className="relative z-10 mt-8 rounded-2xl border-2 border-[#F5E942]/40 bg-[#0F2B1D] p-4">
-              <p className="font-mono-label text-[11px] text-[#F5E942]">
-                {portfolioContent.profile.badgeCode}
-              </p>
-              <p className="mt-1 text-sm text-[#d3feea]">
-                {portfolioContent.profile.role}
-              </p>
+            <div className="relative z-10 mt-8 flex items-center gap-4 rounded-2xl border-2 border-[#F5E942]/40 bg-[#0F2B1D] p-4">
+              <Logo variant="tile" height={44} alt="" />
+              <div>
+                <p className="font-mono-label text-[11px] text-[#F5E942]">
+                  {portfolioContent.profile.badgeCode}
+                </p>
+                <p className="mt-0.5 text-sm text-[#d3feea]">
+                  {portfolioContent.profile.role}
+                </p>
+              </div>
             </div>
           </motion.div>
         )}

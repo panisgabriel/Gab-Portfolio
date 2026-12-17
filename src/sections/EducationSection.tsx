@@ -3,6 +3,8 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { AccentTone, EducationItem, portfolioContent } from '../data/content';
 import { ZigzagDivider } from '../components/MemphisShapes';
+import { Icon } from '../components/Icon';
+import { Decoration } from '../components/Decoration';
 
 const STOP_COLORS: Record<AccentTone, { bg: string; ring: string; badge: string }> = {
   mint: {
@@ -98,7 +100,7 @@ export function EducationSection() {
         <div className="mb-10 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
             <span className="font-mono-label inline-flex items-center gap-2 rounded-full border border-[#F5E942]/45 bg-[#0B1E14] px-3.5 py-1 text-xs font-bold text-[#F5E942]">
-              <span className="h-2 w-2 rotate-45 bg-[#66cc99]" />
+              <Icon name="education" size={16} />
               02 // EDUCATION
             </span>
             <h2
@@ -112,6 +114,14 @@ export function EducationSection() {
               </span>
             </h2>
           </div>
+
+          <Decoration
+            name="triangle-halftone"
+            size={64}
+            rotation={14}
+            hideOnMobile
+            className="hidden lg:block"
+          />
 
           {/* Horizontal scroll controls visible on lg+ */}
           <div className="hidden items-center gap-3 lg:flex">

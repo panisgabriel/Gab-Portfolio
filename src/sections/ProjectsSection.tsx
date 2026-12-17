@@ -9,6 +9,8 @@ import {
   LayoutGrid,
 } from 'lucide-react';
 import { AccentTone, ProjectItem, portfolioContent } from '../data/content';
+import { Icon } from '../components/Icon';
+import { Decoration } from '../components/Decoration';
 
 const PROJECT_THEME: Record<
   AccentTone,
@@ -205,12 +207,19 @@ export function ProjectsSection() {
       aria-labelledby="projects-heading"
       className="relative py-20 sm:py-28"
     >
+      <Decoration
+        name="zigzag-plus"
+        size={74}
+        rotation={-8}
+        hideOnMobile
+        className="pointer-events-none absolute right-8 top-12 opacity-65"
+      />
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* Header + Desktop View Mode Toggle */}
         <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <span className="font-mono-label inline-flex items-center gap-2 rounded-full border border-[#66cc99]/45 bg-[#0B1E14] px-3.5 py-1 text-xs font-bold text-[#66cc99]">
-              <span className="h-2 w-2 rounded-full bg-[#F43F7E]" />
+              <Icon name="projects" size={16} />
               04 // SELECTED WORK
             </span>
             <h2

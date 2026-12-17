@@ -8,6 +8,8 @@
  * Fields marked with `TODO` are placeholders ready for your real details.
  */
 
+import type { IconName } from '../assets/icons';
+
 export type AccentTone = 'mint' | 'pink' | 'yellow' | 'coral';
 
 export interface ProfileData {
@@ -35,8 +37,8 @@ export interface InfoCardItem {
   label: string;
   /** Main card value */
   value: string;
-  /** Icon key mapped in AboutSection */
-  icon: 'graduation' | 'target' | 'cpu' | 'sparkles';
+  /** Typed sprite icon name */
+  icon: IconName;
   /** Accent color for the icon badge & hover border */
   accent: AccentTone;
 }
@@ -63,6 +65,8 @@ export interface EducationItem {
 export interface SkillGroup {
   id: string;
   category: string;
+  /** Typed sprite icon name for the category badge */
+  icon: IconName;
   accent: AccentTone;
   /** List of skill sticker chips in this group */
   items: string[];
@@ -94,7 +98,7 @@ export interface SocialLink {
   handle: string;
   /** Full URL (TODO: replace with real profile links) */
   url: string;
-  icon: 'github' | 'linkedin' | 'facebook' | 'mail';
+  icon: IconName;
   accent: AccentTone;
   isTodo?: boolean;
 }
@@ -157,28 +161,28 @@ export const portfolioContent: PortfolioContent = {
       id: 'institution',
       label: 'CURRENT INSTITUTION',
       value: 'Northern Bukidnon State University (NBSU)',
-      icon: 'graduation',
+      icon: 'institution',
       accent: 'mint',
     },
     {
       id: 'goal',
       label: 'CAREER GOAL',
       value: 'Aspiring Web Developer with strong Networking and IT Support skills',
-      icon: 'target',
+      icon: 'goal',
       accent: 'pink',
     },
     {
       id: 'focus',
       label: 'CORE FOCUS',
       value: 'Developing websites, learning programming, and exploring how computer systems and networks work',
-      icon: 'cpu',
+      icon: 'focus',
       accent: 'coral',
     },
     {
       id: 'belief',
       label: 'GUIDING BELIEF',
       value: 'Dedication, continuous learning, creativity, and the willingness to face challenges',
-      icon: 'sparkles',
+      icon: 'belief',
       accent: 'yellow',
     },
   ],
@@ -240,6 +244,7 @@ export const portfolioContent: PortfolioContent = {
     {
       id: 'web-dev',
       category: 'Web Development',
+      icon: 'webapp',
       accent: 'mint',
       items: [
         'HTML5 & Semantic Markup',
@@ -253,6 +258,7 @@ export const portfolioContent: PortfolioContent = {
     {
       id: 'software-dev',
       category: 'Software Development',
+      icon: 'code',
       accent: 'pink',
       items: [
         'Programming Fundamentals',
@@ -266,6 +272,7 @@ export const portfolioContent: PortfolioContent = {
     {
       id: 'database',
       category: 'Database Management',
+      icon: 'database',
       accent: 'yellow',
       items: [
         'SQL Queries',
@@ -278,6 +285,7 @@ export const portfolioContent: PortfolioContent = {
     {
       id: 'networking-support',
       category: 'Networking and IT Support',
+      icon: 'network',
       accent: 'coral',
       items: [
         'Network Fundamentals',
@@ -330,16 +338,16 @@ export const portfolioContent: PortfolioContent = {
     },
   ],
 
-  // 8. SOCIAL LINKS (TODO: Replace `#` / example URLs with your real profile links)
+  // 8. SOCIAL LINKS
   socials: [
     {
       id: 'github',
       label: 'GitHub',
-      handle: 'TODO: @gabriel-panis',
-      url: 'https://github.com/', // TODO: Replace with your GitHub profile URL
+      handle: '@panisgabriel',
+      url: 'https://github.com/panisgabriel',
       icon: 'github',
       accent: 'mint',
-      isTodo: true,
+      isTodo: false,
     },
     {
       id: 'linkedin',
@@ -353,20 +361,20 @@ export const portfolioContent: PortfolioContent = {
     {
       id: 'facebook',
       label: 'Facebook',
-      handle: 'TODO: Gabriel Panis',
-      url: 'https://www.facebook.com/', // TODO: Replace with your Facebook profile URL
+      handle: 'gabriel.panis.570445',
+      url: 'https://www.facebook.com/gabriel.panis.570445',
       icon: 'facebook',
       accent: 'yellow',
-      isTodo: true,
+      isTodo: false,
     },
   ],
 
-  // 9. CONTACT SECTION (TODO: Update email with your real email address)
+  // 9. CONTACT SECTION
   contact: {
     headline: "Let's build something.",
     subline:
       'Have a project idea, internship opportunity, or tech question? Drop a message or connect below.',
-    email: 'gabriel.panis@example.com', // TODO: Replace with your real email address
+    email: 'gabrielpanis09@gmail.com',
     availabilityNote:
       'Currently studying IT at Northern Bukidnon State University and open to learning opportunities.',
   },
