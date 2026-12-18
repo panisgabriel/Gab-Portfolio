@@ -134,16 +134,26 @@ export function AboutSection() {
                   ))}
                 </div>
                 <span className="font-mono text-[10px] text-[#84B49A]">
-                  NBSU • IT DEPT
+                  NBSC • IT DEPT
                 </span>
               </div>
             </motion.div>
 
-            {/* Exact Intro Copy */}
+            {/* Exact Intro Copy + Download CV */}
             <div className="space-y-4 rounded-[1.5rem] border border-[#66cc99]/25 bg-[#091D13]/90 p-6 text-base leading-relaxed text-[#d3feea] shadow-[var(--shadow-card)] sm:p-7 sm:text-[1.05rem]">
               {introParagraphs.map((paragraph, idx) => (
                 <p key={idx}>{paragraph}</p>
               ))}
+              <div className="pt-2">
+                <a
+                  href={profile.cvUrl}
+                  download="Gabriel-S-Panis-CV.pdf"
+                  className="inline-flex min-h-[46px] items-center gap-2.5 rounded-full border-2 border-[#071A11] bg-[#66cc99] px-6 py-2.5 font-display text-sm font-extrabold uppercase tracking-wide text-[#071A11] shadow-[4px_4px_0px_#F43F7E] transition-transform duration-150 hover:-translate-y-0.5 active:translate-y-0"
+                >
+                  <Icon name="download" size={18} />
+                  <span>Download CV (PDF)</span>
+                </a>
+              </div>
             </div>
           </div>
 
