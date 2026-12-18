@@ -97,7 +97,7 @@ export function ContactSection() {
               {contact.availabilityNote}
             </p>
 
-            {/* Primary Email & Copy Controls */}
+            {/* Primary Email, Copy & Phone Controls */}
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <a
                 href={`mailto:${contact.email}`}
@@ -125,6 +125,15 @@ export function ContactSection() {
                   </>
                 )}
               </button>
+
+              <a
+                href={`tel:${contact.phone}`}
+                aria-label={`Call ${contact.phone}`}
+                className="inline-flex min-h-[48px] items-center gap-2.5 rounded-full border-2 border-[#66cc99]/50 bg-[#0B1E14] px-5 py-3 font-mono text-sm font-bold text-[#d3feea] transition-colors hover:border-[#F43F7E] hover:text-[#F43F7E]"
+              >
+                <Icon name="phone" size={20} />
+                <span>{contact.phone}</span>
+              </a>
             </div>
 
             {/* Social Links */}
