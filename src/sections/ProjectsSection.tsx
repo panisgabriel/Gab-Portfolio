@@ -119,12 +119,16 @@ function ProjectHalftonePreview({ project }: { project: ProjectItem }) {
         )}
       </svg>
 
-      {/* Clear Placeholder Indicator */}
-      {project.isPlaceholder && (
+      {/* Role / Placeholder Badge */}
+      {project.isPlaceholder ? (
         <span className="absolute left-3 top-3 rounded-lg border-2 border-[#071A11] bg-[#F5E942] px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#071A11] shadow-[2px_2px_0px_#071A11]">
           Placeholder Project
         </span>
-      )}
+      ) : project.role ? (
+        <span className="absolute left-3 top-3 rounded-lg border-2 border-[#071A11] bg-[#d3feea] px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#071A11] shadow-[2px_2px_0px_#F43F7E]">
+          {project.role}
+        </span>
+      ) : null}
     </div>
   );
 }
@@ -233,63 +237,86 @@ export function ProjectsSection() {
               </span>
             </h2>
             <p className="mt-2 max-w-xl text-sm text-[#B9DFC9] sm:text-base">
-              Sample project cards ready for real builds. Swap titles, tags, and
-              links anytime in <code className="text-[#d3feea]">src/data/content.ts</code>.
+              Real-world builds and collaborative software projects.
             </p>
           </div>
 
-          {/* View Switcher (Deck vs Grid on Desktop) */}
-          <div className="hidden items-center gap-2 rounded-full border-2 border-[#66cc99]/35 bg-[#0B1E14] p-1 md:inline-flex">
-            <button
-              type="button"
-              onClick={() => setViewMode('deck')}
-              className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-4 text-xs font-bold uppercase tracking-wider transition-colors ${
-                viewMode === 'deck'
-                  ? 'bg-[#66cc99] text-[#071A11]'
-                  : 'text-[#d3feea] hover:text-[#F5E942]'
-              }`}
-            >
-              <Layers className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Deck</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewMode('grid')}
-              className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-4 text-xs font-bold uppercase tracking-wider transition-colors ${
-                viewMode === 'grid'
-                  ? 'bg-[#66cc99] text-[#071A11]'
-                  : 'text-[#d3feea] hover:text-[#F5E942]'
-              }`}
-            >
-              <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>All Cards</span>
-            </button>
-          </div>
+          {/* View Switcher (Deck vs Grid on Desktop when multiple projects exist) */}
+          {projects.length > 1 && (
+            <div className="hidden items-center gap-2 rounded-full border-2 border-[#66cc99]/35 bg-[#0B1E14] p-1 md:inline-flex">
+              <button
+                type="button"
+                onClick={() => setViewMode('deck')}
+                className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-4 text-xs font-bold uppercase tracking-wider transition-colors ${
+                  viewMode === 'deck'
+                    ? 'bg-[#66cc99] text-[#071A11]'
+                    : 'text-[#d3feea] hover:text-[#F5E942]'
+                }`}
+              >
+                <Layers className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Deck</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode('grid')}
+                className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-4 text-xs font-bold uppercase tracking-wider transition-colors ${
+                  viewMode === 'grid'
+                    ? 'bg-[#66cc99] text-[#071A11]'
+                    : 'text-[#d3feea] hover:text-[#F5E942]'
+                }`}
+              >
+                <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>All Cards</span>
+              </button>
+            </div>
+          )}
         </div>
 
-        {/* MOBILE VIEW (< md): Horizontal swipeable snap cards + controls */}
-        <div className="md:hidden">
-          <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4">
-            {projects.map((project) => {
-              const theme = PROJECT_THEME[project.accent];
-              return (
-                <article
-                  key={project.id}
-                  className={`flex w-[86vw] max-w-[350px] shrink-0 snap-center flex-col rounded-[1.75rem] border-2 bg-[#0B1E14] p-5 ${theme.border} ${theme.shadow}`}
-                >
-                  <ProjectHalftonePreview project={project} />
-                  <ProjectCardBody project={project} />
-                </article>
-              );
-            })}
+        {/* SINGLE PROJECT FEATURED SPOTLIGHT (all viewports) */}
+        {projects.length === 1 && (
+          <motion.article
+            initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.45 }}
+            className={`grid gap-6 rounded-[1.75rem] border-2 bg-[#0B1E14] p-5 sm:p-7 md:grid-cols-12 md:items-center md:gap-8 ${
+              PROJECT_THEME[projects[0].accent].border
+            } ${PROJECT_THEME[projects[0].accent].shadow}`}
+          >
+            <div className="md:col-span-5">
+              <ProjectHalftonePreview project={projects[0]} />
+            </div>
+            <div className="md:col-span-7 [&>div]:md:pt-0">
+              <ProjectCardBody project={projects[0]} />
+            </div>
+          </motion.article>
+        )}
+
+        {/* MOBILE VIEW (< md) for multiple projects */}
+        {projects.length > 1 && (
+          <div className="md:hidden">
+            <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4">
+              {projects.map((project) => {
+                const theme = PROJECT_THEME[project.accent];
+                return (
+                  <article
+                    key={project.id}
+                    className={`flex w-[86vw] max-w-[350px] shrink-0 snap-center flex-col rounded-[1.75rem] border-2 bg-[#0B1E14] p-5 ${theme.border} ${theme.shadow}`}
+                  >
+                    <ProjectHalftonePreview project={project} />
+                    <ProjectCardBody project={project} />
+                  </article>
+                );
+              })}
+            </div>
+            <p className="mt-2 text-center font-mono text-[11px] text-[#84B49A]">
+              Swipe horizontally to browse cards
+            </p>
           </div>
-          <p className="mt-2 text-center font-mono text-[11px] text-[#84B49A]">
-            Swipe horizontally to browse cards
-          </p>
-        </div>
+        )}
 
         {/* DESKTOP DECK MODE (md+) */}
-        {viewMode === 'deck' && (
+        {projects.length > 1 && viewMode === 'deck' && (
           <div className="hidden md:block">
             <div className="grid items-center gap-10 lg:grid-cols-12">
               {/* Left selector list & controls */}
@@ -393,7 +420,7 @@ export function ProjectsSection() {
         )}
 
         {/* DESKTOP GRID MODE (md+) */}
-        {viewMode === 'grid' && (
+        {projects.length > 1 && viewMode === 'grid' && (
           <div className="hidden gap-6 md:grid md:grid-cols-3">
             {projects.map((project, idx) => {
               const theme = PROJECT_THEME[project.accent];
