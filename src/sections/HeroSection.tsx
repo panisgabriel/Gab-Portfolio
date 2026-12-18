@@ -121,6 +121,15 @@ export function HeroSection() {
               <Icon name="contact" size={20} lazy={false} />
               <span>Contact me</span>
             </a>
+
+            <a
+              href={profile.cvUrl}
+              download="Gabriel-S-Panis-CV.pdf"
+              className="inline-flex min-h-[48px] items-center gap-2.5 rounded-full border-2 border-[#F43F7E]/75 bg-[#091C12] px-6 py-3 font-display text-sm font-bold uppercase tracking-wide text-[#F2FBF6] shadow-[5px_5px_0px_#66cc99] transition-transform duration-150 hover:-translate-y-0.5 hover:border-[#F5E942] hover:text-[#F5E942] active:translate-y-0 sm:text-base"
+            >
+              <Icon name="download" size={20} lazy={false} />
+              <span>Download CV</span>
+            </a>
           </motion.div>
         </motion.div>
 
