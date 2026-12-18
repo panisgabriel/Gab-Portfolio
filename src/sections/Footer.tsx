@@ -41,14 +41,25 @@ export function Footer() {
           </div>
         </div>
 
-        <a
-          href="#top"
-          aria-label="Back to top"
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-full border-2 border-[#66cc99]/40 bg-[#0B1E14] px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider text-[#d3feea] transition-colors hover:border-[#F5E942] hover:text-[#F5E942]"
-        >
-          <span>Back to Top</span>
-          <ArrowUp className="h-4 w-4" aria-hidden="true" />
-        </a>
+        <div className="flex flex-wrap items-center gap-3">
+          <a
+            href={portfolioContent.profile.cvUrl}
+            download="Gabriel-S-Panis-CV.pdf"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border-2 border-[#F43F7E]/60 bg-[#0B1E14] px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider text-[#F2FBF6] transition-colors hover:border-[#F5E942] hover:text-[#F5E942]"
+          >
+            <Icon name="download" size={16} />
+            <span>Download CV</span>
+          </a>
+
+          <a
+            href="#top"
+            aria-label="Back to top"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border-2 border-[#66cc99]/40 bg-[#0B1E14] px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider text-[#d3feea] transition-colors hover:border-[#F5E942] hover:text-[#F5E942]"
+          >
+            <span>Back to Top</span>
+            <ArrowUp className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </footer>
   );
