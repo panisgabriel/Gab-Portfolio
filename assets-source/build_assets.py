@@ -360,7 +360,7 @@ def build_og_image(logo_main: Image.Image, deco_ring: Image.Image, deco_cube: Im
 
     title_text = "Gabriel S. Panis"
     sub_text = "IT Student & Aspiring Web Developer"
-    tag_text = "NORTHERN BUKIDNON STATE UNIVERSITY"
+    tag_text = "NORTHERN BUKIDNON STATE COLLEGE"
 
     tb = draw.textbbox((0, 0), title_text, font=font_title)
     tw = tb[2] - tb[0]
@@ -501,7 +501,7 @@ def main():
     manifest = {
         "name": "Gabriel S. Panis — Portfolio",
         "short_name": "G.PANIS",
-        "description": "Portfolio of Gabriel S. Panis, IT Student & Aspiring Web Developer at Northern Bukidnon State University.",
+        "description": "Portfolio of Gabriel S. Panis, IT Student & Aspiring Web Developer at Northern Bukidnon State College.",
         "start_url": "/",
         "display": "standalone",
         "background_color": "#071A11",
