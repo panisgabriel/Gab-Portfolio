@@ -259,13 +259,13 @@ export function EducationSection() {
                           TODO: Update in content.ts
                         </span>
                       </div>
-                    ) : (
+                    ) : item.period === 'Present' ? (
                       <div className="mt-5">
                         <span className="inline-block rounded-full bg-[#66cc99]/15 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#66cc99]">
                           Current Institution
                         </span>
                       </div>
-                    )}
+                    ) : null}
                   </div>
                 </motion.article>
               );
