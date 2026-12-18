@@ -27,8 +27,10 @@ export interface ProfileData {
   location: string;
   /** Availability or status pill text */
   statusBadge: string;
-  /** Student ID number or code shown on the badge (TODO: optional) */
+  /** Student ID number or code shown on the badge */
   badgeCode: string;
+  /** Path to downloadable CV PDF in public/ */
+  cvUrl: string;
 }
 
 export interface InfoCardItem {
@@ -75,6 +77,8 @@ export interface SkillGroup {
 export interface ProjectItem {
   id: string;
   title: string;
+  /** Optional contributor role badge (e.g., 'Team Member', 'Lead Developer') */
+  role?: string;
   /** Short summary shown on the card */
   description: string;
   /** Technology stack tags */
@@ -83,11 +87,11 @@ export interface ProjectItem {
   accent: AccentTone;
   /** Geometric motif displayed in the preview area */
   motif: 'grid' | 'waves' | 'network';
-  /** Optional live preview URL (TODO: add real URL) */
+  /** Optional live preview URL */
   liveUrl?: string;
-  /** Optional source repository URL (TODO: add real URL) */
+  /** Optional source repository URL */
   repoUrl?: string;
-  /** Shows a clear PLACEHOLDER badge until replaced with a real project */
+  /** Shows a placeholder badge when true */
   isPlaceholder: boolean;
 }
 
@@ -106,8 +110,10 @@ export interface SocialLink {
 export interface ContactInfo {
   headline: string;
   subline: string;
-  /** Primary email address for mailto links and copy button (TODO: update) */
+  /** Primary email address for mailto links and copy button */
   email: string;
+  /** Primary phone number for tel: links */
+  phone: string;
   /** Optional note shown beside the form */
   availabilityNote: string;
 }
@@ -130,16 +136,17 @@ export const portfolioContent: PortfolioContent = {
     fullName: 'Gabriel S. Panis',
     brandMark: 'G.PANIS',
     heroSubline: 'Information Technology student, aspiring web developer',
-    role: 'Information Technology student, Northern Bukidnon State University',
-    institution: 'Northern Bukidnon State University',
+    role: 'Information Technology student, Northern Bukidnon State College',
+    institution: 'Northern Bukidnon State College',
     location: 'Manolo Fortich, Bukidnon', // TODO: Confirm or update your preferred city/province
     statusBadge: 'Open to internships & collaborations',
-    badgeCode: 'BSIT • NBSU',
+    badgeCode: 'BSIT • NBSC',
+    cvUrl: '/Gabriel-S-Panis-CV.pdf',
   },
 
-  // 2. INTRO PARAGRAPHS (Exact wording preserved)
+  // 2. INTRO PARAGRAPHS
   introParagraphs: [
-    'Hello! I am Gabriel S Panis, an Information Technology student at Northern Bukidnon State University. I am passionate about technology, programming, and developing innovative digital solutions.',
+    'Hello! I am Gabriel S Panis, an Information Technology student at Northern Bukidnon State College. I am passionate about technology, programming, and developing innovative digital solutions.',
     'As an IT student, I am continuously learning and improving my knowledge in web development, software development, database management, and other areas of Information Technology. I enjoy exploring new technologies, solving problems, and creating projects that help improve everyday tasks and activities.',
     'I consider myself a hardworking, responsible, and motivated individual who is always willing to learn new things and face challenges. My goal is to become a skilled IT professional and use my knowledge and creativity to develop useful and meaningful technological solutions.',
   ],
@@ -160,7 +167,7 @@ export const portfolioContent: PortfolioContent = {
     {
       id: 'institution',
       label: 'CURRENT INSTITUTION',
-      value: 'Northern Bukidnon State University (NBSU)',
+      value: 'Northern Bukidnon State College (NBSC)',
       icon: 'institution',
       accent: 'mint',
     },
@@ -192,7 +199,7 @@ export const portfolioContent: PortfolioContent = {
     {
       id: 'edu-college',
       level: 'College (Current)',
-      institution: 'Northern Bukidnon State University (NBSU)',
+      institution: 'Northern Bukidnon State College (NBSC)',
       program: 'Bachelor of Science in Information Technology',
       period: 'Present', // TODO: e.g. '2023 – Present'
       details:
@@ -204,38 +211,38 @@ export const portfolioContent: PortfolioContent = {
     {
       id: 'edu-shs',
       level: 'Senior High School',
-      institution: 'TODO: Your Senior High School Name', // TODO: Replace with your SHS name
-      program: 'TODO: Strand / Track (e.g., ICT / STEM / TVL)', // TODO: Replace with your strand
-      period: 'TODO: YYYY – YYYY', // TODO: Replace with years attended
+      institution: 'Alae National High School',
+      program: 'Senior High School', // TODO: Add your specific strand/track if desired
+      period: 'Completed', // TODO: Add years attended if desired (e.g., 2021 – 2023)
       details:
-        'TODO: Add key academic highlights, tech clubs, or honors achieved during Senior High School.',
+        'Completed Senior High School studies at Alae National High School.',
       shape: 'square',
       accent: 'pink',
-      isTodo: true,
+      isTodo: false,
     },
     {
       id: 'edu-jhs',
       level: 'Junior High School',
-      institution: 'TODO: Your Junior High School Name', // TODO: Replace with your JHS name
-      program: 'Secondary Education',
-      period: 'TODO: YYYY – YYYY', // TODO: Replace with years attended
+      institution: 'Alae National High School',
+      program: 'Junior High School',
+      period: 'Completed', // TODO: Add years attended if desired
       details:
-        'TODO: Add notable subjects, awards, or early technology interests from Junior High School.',
+        'Completed Junior High School studies at Alae National High School.',
       shape: 'triangle',
       accent: 'yellow',
-      isTodo: true,
+      isTodo: false,
     },
     {
       id: 'edu-elem',
       level: 'Elementary',
-      institution: 'TODO: Your Elementary School Name', // TODO: Replace with your Elementary school
+      institution: 'Gusa Elementary School',
       program: 'Primary Education',
-      period: 'TODO: YYYY – YYYY', // TODO: Replace with years attended
+      period: 'Completed', // TODO: Add years attended if desired
       details:
-        'TODO: Optional milestone or foundational achievement to highlight.',
+        'Completed primary education at Gusa Elementary School.',
       shape: 'squiggle',
       accent: 'coral',
-      isTodo: true,
+      isTodo: false,
     },
   ],
 
@@ -298,43 +305,20 @@ export const portfolioContent: PortfolioContent = {
     },
   ],
 
-  // 7. PROJECTS DECK (TODO: Replace these 3 placeholder projects with your real work)
+  // 7. PROJECTS
   projects: [
     {
-      id: 'proj-1',
-      title: 'Campus Task & Schedule Helper',
+      id: 'bulig-quest',
+      title: 'BULIG Quest',
+      role: 'Team Member',
       description:
-        'TODO: Placeholder project — replace with a real web app you built (e.g., an academic planner, portal, or interactive student tool) with screenshots and live links.',
-      tags: ['React', 'TypeScript', 'CSS Tokens', 'LocalStorage'],
+        "Bukidnon's Unified Literacy and Intervention Gateway — a gamified reading web app for Grade 1 to Grade 6 pupils of DepEd Division of Bukidnon with leveled reading modules, Word Coach voice reading, ReadCam verification, class heatmaps, offline lessons, and teacher/admin dashboards.",
+      tags: ['PHP 8', 'MySQL', 'JavaScript', 'HTML & CSS', 'Web Speech API', 'PWA'],
       accent: 'mint',
       motif: 'grid',
-      liveUrl: '', // TODO: Add deployed URL when ready
-      repoUrl: '', // TODO: Add GitHub repo URL when ready
-      isPlaceholder: true,
-    },
-    {
-      id: 'proj-2',
-      title: 'Database Inventory & Records System',
-      description:
-        'TODO: Placeholder project — replace with a software or database management project demonstrating CRUD workflows, structured tables, and clean reporting.',
-      tags: ['SQL', 'Database Design', 'CRUD', 'UI Forms'],
-      accent: 'pink',
-      motif: 'waves',
-      liveUrl: '',
-      repoUrl: '',
-      isPlaceholder: true,
-    },
-    {
-      id: 'proj-3',
-      title: 'LAN & Workstation Diagnostics Guide',
-      description:
-        'TODO: Placeholder project — replace with a networking, packet-tracer lab, or IT support toolkit project showing how systems and networks connect.',
-      tags: ['Networking', 'Subnetting', 'IT Support', 'Documentation'],
-      accent: 'yellow',
-      motif: 'network',
-      liveUrl: '',
-      repoUrl: '',
-      isPlaceholder: true,
+      liveUrl: 'https://bit.ly/depedbulig',
+      repoUrl: 'https://github.com/carlbnj7/BULIG-Quest',
+      isPlaceholder: false,
     },
   ],
 
@@ -350,15 +334,6 @@ export const portfolioContent: PortfolioContent = {
       isTodo: false,
     },
     {
-      id: 'linkedin',
-      label: 'LinkedIn',
-      handle: 'TODO: Gabriel S. Panis',
-      url: 'https://www.linkedin.com/', // TODO: Replace with your LinkedIn profile URL
-      icon: 'linkedin',
-      accent: 'pink',
-      isTodo: true,
-    },
-    {
       id: 'facebook',
       label: 'Facebook',
       handle: 'gabriel.panis.570445',
@@ -367,6 +342,16 @@ export const portfolioContent: PortfolioContent = {
       accent: 'yellow',
       isTodo: false,
     },
+    // Optional: uncomment and add your URL when ready
+    // {
+    //   id: 'linkedin',
+    //   label: 'LinkedIn',
+    //   handle: 'Gabriel S. Panis',
+    //   url: 'https://www.linkedin.com/in/your-handle',
+    //   icon: 'linkedin',
+    //   accent: 'pink',
+    //   isTodo: false,
+    // },
   ],
 
   // 9. CONTACT SECTION
@@ -375,7 +360,8 @@ export const portfolioContent: PortfolioContent = {
     subline:
       'Have a project idea, internship opportunity, or tech question? Drop a message or connect below.',
     email: 'gabrielpanis09@gmail.com',
+    phone: '09557183262',
     availabilityNote:
-      'Currently studying IT at Northern Bukidnon State University and open to learning opportunities.',
+      'Currently studying IT at Northern Bukidnon State College and open to learning opportunities.',
   },
 };
